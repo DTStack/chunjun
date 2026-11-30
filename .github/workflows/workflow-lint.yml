@@ -14,15 +14,34 @@
 # KIND, either express or implied.  See the License for the
 # specific language governing permissions and limitations
 # under the License.
-#
 
-name: Label-when-reviewed
-on: pull_request_review
+name: Workflow lint
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+  push:
+    branches:
+      - master
+    paths:
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
 jobs:
-
-  label-when-reviewed:
-    name: "Label PRs when reviewed"
+  actionlint:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - name: "Do nothing. Only trigger corresponding workflow_run event"
-        run: echo
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.x'
+          cache: false
+      - name: Validate GitHub Actions workflows
+        # Legacy runtime warnings in docs-deploy.yml and label.yml are tracked separately.
+        run: >-
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+          -ignore 'runner of "actions/(checkout@v3|setup-node@v3|labeler@v4)" action is too old'
