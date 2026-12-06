@@ -35,9 +35,9 @@ mysql5.x
 
 - **jdbcUrl**
 
-  - 描述：针对关系型数据库的 jdbc 连接字符串,jdbcUrl 参考文档：[MySQL 官方文档](http://dev.mysql.com/doc/connector-j/en/connector-j-reference-configuration-properties.html)
+  - 描述：针对关系型数据库的 jdbc 连接字符串列表,jdbcUrl 参考文档：[MySQL 官方文档](http://dev.mysql.com/doc/connector-j/en/connector-j-reference-configuration-properties.html)
   - 必选：是
-  - 参数类型：string
+  - 参数类型：List
   - 默认值：无
     <br />
 
